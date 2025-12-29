@@ -1,0 +1,165 @@
+* NGSPICE file technology: sky130A
+
+* Unit_current_source model
+.include ../unit_current_source/transistor_level.spice
+.include ../unit_current_source_lo/transistor_level_lo.spice
+
+.lib ~/proj/openpdks/open_pdks/sky130/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+*.lib ~/proj/openpdks/open_pdks/sky130/sky130A/libs.tech/ngspice/sky130.lib.spice.tt.red tt
+*.model nm nmos level=14 version=4.8.1
+
+* MSB bits segment: 5 bits thermometer coded unit sources
+Xdut0  gnd vss vdd swgnd swvdd iref0 cbias in_th_p0  in_th_n0  ioutp ioutn unit_current_source 
+Xdut1  gnd vss vdd swgnd swvdd iref0 cbias in_th_p1  in_th_n1  ioutp ioutn unit_current_source 
+Xdut2  gnd vss vdd swgnd swvdd iref0 cbias in_th_p2  in_th_n2  ioutp ioutn unit_current_source 
+Xdut3  gnd vss vdd swgnd swvdd iref0 cbias in_th_p3  in_th_n3  ioutp ioutn unit_current_source 
+Xdut4  gnd vss vdd swgnd swvdd iref0 cbias in_th_p4  in_th_n4  ioutp ioutn unit_current_source 
+Xdut5  gnd vss vdd swgnd swvdd iref0 cbias in_th_p5  in_th_n5  ioutp ioutn unit_current_source 
+Xdut6  gnd vss vdd swgnd swvdd iref0 cbias in_th_p6  in_th_n6  ioutp ioutn unit_current_source 
+Xdut7  gnd vss vdd swgnd swvdd iref0 cbias in_th_p7  in_th_n7  ioutp ioutn unit_current_source 
+Xdut8  gnd vss vdd swgnd swvdd iref0 cbias in_th_p8  in_th_n8  ioutp ioutn unit_current_source 
+Xdut9  gnd vss vdd swgnd swvdd iref0 cbias in_th_p9  in_th_n9  ioutp ioutn unit_current_source 
+Xdut10 gnd vss vdd swgnd swvdd iref0 cbias in_th_p10 in_th_n10 ioutp ioutn unit_current_source 
+Xdut11 gnd vss vdd swgnd swvdd iref0 cbias in_th_p11 in_th_n11 ioutp ioutn unit_current_source 
+Xdut12 gnd vss vdd swgnd swvdd iref0 cbias in_th_p12 in_th_n12 ioutp ioutn unit_current_source 
+Xdut13 gnd vss vdd swgnd swvdd iref0 cbias in_th_p13 in_th_n13 ioutp ioutn unit_current_source 
+Xdut14 gnd vss vdd swgnd swvdd iref0 cbias in_th_p14 in_th_n14 ioutp ioutn unit_current_source 
+Xdut15 gnd vss vdd swgnd swvdd iref0 cbias in_th_p15 in_th_n15 ioutp ioutn unit_current_source 
+Xdut16 gnd vss vdd swgnd swvdd iref0 cbias in_th_p16 in_th_n16 ioutp ioutn unit_current_source 
+Xdut17 gnd vss vdd swgnd swvdd iref0 cbias in_th_p17 in_th_n17 ioutp ioutn unit_current_source 
+Xdut18 gnd vss vdd swgnd swvdd iref0 cbias in_th_p18 in_th_n18 ioutp ioutn unit_current_source 
+Xdut19 gnd vss vdd swgnd swvdd iref0 cbias in_th_p19 in_th_n19 ioutp ioutn unit_current_source 
+Xdut20 gnd vss vdd swgnd swvdd iref0 cbias in_th_p20 in_th_n20 ioutp ioutn unit_current_source 
+Xdut21 gnd vss vdd swgnd swvdd iref0 cbias in_th_p21 in_th_n21 ioutp ioutn unit_current_source 
+Xdut22 gnd vss vdd swgnd swvdd iref0 cbias in_th_p22 in_th_n22 ioutp ioutn unit_current_source 
+Xdut23 gnd vss vdd swgnd swvdd iref0 cbias in_th_p23 in_th_n23 ioutp ioutn unit_current_source 
+Xdut24 gnd vss vdd swgnd swvdd iref0 cbias in_th_p24 in_th_n24 ioutp ioutn unit_current_source 
+Xdut25 gnd vss vdd swgnd swvdd iref0 cbias in_th_p25 in_th_n25 ioutp ioutn unit_current_source 
+Xdut26 gnd vss vdd swgnd swvdd iref0 cbias in_th_p26 in_th_n26 ioutp ioutn unit_current_source 
+Xdut27 gnd vss vdd swgnd swvdd iref0 cbias in_th_p27 in_th_n27 ioutp ioutn unit_current_source 
+Xdut28 gnd vss vdd swgnd swvdd iref0 cbias in_th_p28 in_th_n28 ioutp ioutn unit_current_source 
+Xdut29 gnd vss vdd swgnd swvdd iref0 cbias in_th_p29 in_th_n29 ioutp ioutn unit_current_source 
+Xdut30 gnd vss vdd swgnd swvdd iref0 cbias in_th_p30 in_th_n30 ioutp ioutn unit_current_source 
+
+* Mid bits segment: 4 bits thermometer coded unit sources 1/16 size
+Xdutlo0  gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p0  in_thlo_n0  ioutp ioutn unit_current_source_lo
+Xdutlo1  gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p1  in_thlo_n1  ioutp ioutn unit_current_source_lo 
+Xdutlo2  gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p2  in_thlo_n2  ioutp ioutn unit_current_source_lo
+Xdutlo3  gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p3  in_thlo_n3  ioutp ioutn unit_current_source_lo 
+Xdutlo4  gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p4  in_thlo_n4  ioutp ioutn unit_current_source_lo 
+Xdutlo5  gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p5  in_thlo_n5  ioutp ioutn unit_current_source_lo 
+Xdutlo6  gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p6  in_thlo_n6  ioutp ioutn unit_current_source_lo 
+Xdutlo7  gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p7  in_thlo_n7  ioutp ioutn unit_current_source_lo 
+Xdutlo8  gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p8  in_thlo_n8  ioutp ioutn unit_current_source_lo 
+Xdutlo9  gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p9  in_thlo_n9  ioutp ioutn unit_current_source_lo 
+Xdutlo10 gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p10 in_thlo_n10 ioutp ioutn unit_current_source_lo 
+Xdutlo11 gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p11 in_thlo_n11 ioutp ioutn unit_current_source_lo 
+Xdutlo12 gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p12 in_thlo_n12 ioutp ioutn unit_current_source_lo 
+Xdutlo13 gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p13 in_thlo_n13 ioutp ioutn unit_current_source_lo 
+Xdutlo14 gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p14 in_thlo_n14 ioutp ioutn unit_current_source_lo 
+*Xdutlo15 gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p15 in_thlo_n15 ioutp ioutn unit_current_source_lo 
+*Xdutlo16 gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p16 in_thlo_n16 ioutp ioutn unit_current_source_lo 
+*Xdutlo17 gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p17 in_thlo_n17 ioutp ioutn unit_current_source_lo 
+*Xdutlo18 gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p18 in_thlo_n18 ioutp ioutn unit_current_source_lo 
+*Xdutlo19 gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p19 in_thlo_n19 ioutp ioutn unit_current_source_lo 
+*Xdutlo20 gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p20 in_thlo_n20 ioutp ioutn unit_current_source_lo 
+*Xdutlo21 gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p21 in_thlo_n21 ioutp ioutn unit_current_source_lo 
+*Xdutlo22 gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p22 in_thlo_n22 ioutp ioutn unit_current_source_lo 
+*Xdutlo23 gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p23 in_thlo_n23 ioutp ioutn unit_current_source_lo 
+*Xdutlo24 gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p24 in_thlo_n24 ioutp ioutn unit_current_source_lo 
+*Xdutlo25 gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p25 in_thlo_n25 ioutp ioutn unit_current_source_lo 
+*Xdutlo26 gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p26 in_thlo_n26 ioutp ioutn unit_current_source_lo 
+*Xdutlo27 gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p27 in_thlo_n27 ioutp ioutn unit_current_source_lo 
+*Xdutlo28 gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p28 in_thlo_n28 ioutp ioutn unit_current_source_lo 
+*Xdutlo29 gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p29 in_thlo_n29 ioutp ioutn unit_current_source_lo 
+*Xdutlo30 gnd vss vdd swgnd swvdd ireflo0 cbias in_thlo_p30 in_thlo_n30 ioutp ioutn unit_current_source_lo 
+
+* LSB bits segment: binary coded bits (TODO proper scaling)
+Xdutbin0 gnd vss vdd swgnd swvdd irefbin0 cbias in_p0 in_n0 ioutp ioutn unit_current_source_lo
+*Xdutbin1 gnd vss vdd swgnd swvdd irefbin1 cbias in_p1 in_n1 ioutp ioutn unit_current_source_lo
+*Xdutbin2 gnd vss vdd swgnd swvdd irefbin2 cbias in_p2 in_n2 ioutp ioutn unit_current_source_lo
+*Xdutbin3 gnd vss vdd swgnd swvdd irefbin3 cbias in_p3 in_n3 ioutp ioutn unit_current_source_lo
+
+* Power supply
+vcc vdd gnd 1.8
+vccsw swvdd swgnd 1.8
+vswgnd swgnd gnd 0.0
+vss vss gnd  -0.0
+vmeas0 iref_hi iref0 0
+vmeaslo0 iref_lo ireflo0 0
+
+* Biasing TODO
+vcbias cbias vss 1.2
+
+* Test load connected to Vdd
+rloadp vdd ioutp 50
+rloadn vdd ioutn 50
+*lbiasp vdd ioutp 10u
+*lbiasn vdd ioutn 10u
+
+* Anti-aliasing filter 2.0 GHz 3rd order butterworth 
+cfilt0 ioutp ioutn  .8p
+lfiltp0 ioutp foutp 8n
+lfiltn0 ioutn foutn 8n
+cfilt1 foutp foutn  .8p
+rfilt1 foutp foutn 100
+
+* Stimulus from octave generated files
+*.include ../octave/v_source_saw.spice
+.include ../octave/v_source.spice
+
+* Current bias setup TODO
+.param unitcurr_hi = 0.2m
+.param unitcurr_hi_num = 31
+.param unitcurr_lo = {unitcurr_hi/16}
+.param unitcurr_lo_num = 15
+*.param unitcurr_bin3 = {unitcurr_lo/2}
+*.param unitcurr_bin2 = {unitcurr_lo/2}
+*.param unitcurr_bin1 = {unitcurr_lo/2}
+.param unitcurr_bin0 = {unitcurr_lo/2}
+
+.param unitcurr_hi_multiplier = 2.00
+*.param unitcurr_lo_multiplier = .1216
+.param unitcurr_lo_multiplier = .125
+
+iref_hi gnd iref_hi {unitcurr_hi_num*unitcurr_hi/unitcurr_hi_multiplier}
+iref_lo gnd iref_lo {unitcurr_lo_num*unitcurr_lo/unitcurr_lo_multiplier}
+iref_bin0 gnd irefbin0 {unitcurr_bin0/unitcurr_lo_multiplier}
+*iref_bin1 gnd irefbin1 {unitcurr_bin1/unitcurr_lo_multiplier}
+*iref_bin2 gnd irefbin2 {unitcurr_bin2/unitcurr_lo_multiplier}
+*iref_bin3 gnd irefbin3 {unitcurr_bin3/unitcurr_lo_multiplier}
+
+* Simulation setup
+.tran .05n 400n
+.control
+set ngbehavior=hsa     ; set compatibility for reading PDK libs
+set skywaterpdk        ; skip some checks for faster lib loading
+set ng_nomodcheck      ; don't check the model parameters
+*set num_threads=2      ; CPU processor cores available
+*option noinit          ; don't print operating point data
+*option klu             ; select KLU as matrix solver
+*optran 0 0 0 100p 2n 0 ; don't use dc operating point, but transient op
+
+run
+
+plot v(iref0) v(xdut0.refd) v(xdut0.mird) v(xdut0.iout) v(ioutp) v(ioutn) title "Biasing"
+plot v(ireflo0) v(xdutlo0.refd) v(xdutlo0.mird) v(xdutlo0.iout) v(ioutp) v(ioutn) title "Biasing"
+plot v(irefbin0) v(Xdutbin0.refd) v(Xdutbin0.mird) v(Xdutbin0.iout) v(ioutp) v(ioutn) title "Biasing"
+*plot v(irefbin1) v(Xdutbin1.refd) v(Xdutbin1.mird) v(Xdutbin1.iout) v(ioutp) v(ioutn) title "Biasing"
+plot v(foutp)-v(foutn) v(ioutp)-v(ioutn) title "Diff output (+ filtered)"
+plot v(in_th_p1) v(in_th_n1) v(xdut1.swp_d) v(xdut1.swn_d) title "Switching"
+plot i(v.Xdut0.Vmeasm)/i(v.Xdut0.Vmeasr) i(v.Xdutlo0.Vmeasm)/i(v.Xdutlo0.Vmeasr) i(v.Xdut0.Vmeasm)/i(v.Xdutlo0.Vmeasm)  title "Unit current ratios"
+plot i(v.Xdut0.Vmeasm) i(v.Xdutlo0.Vmeasm) i(v.Xdutbin0.Vmeasm) title "Unit currents"
+
+let vout={V("ioutp")-V("ioutn")}
+wrdata outputv.txt vout
+let vout={V("foutp")-V("foutn")}
+wrdata outputv2.txt vout
+
+echo Main unit_source bias:
+print mean(xdut0.refd)-mean(vss)
+print mean(xdut0.mird)-mean(vss)
+print mean(xdut0.iout)-mean(vss)
+
+.endc
+

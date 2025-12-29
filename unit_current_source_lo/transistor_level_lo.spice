@@ -1,0 +1,64 @@
+* Transistor level model for unit current source
+
+.subckt unit_current_source_lo gnd vss vdd swgnd swvdd iref cbias swp swn ioutp ioutn 
+
+	.subckt nfet_01v8_ref B D S G
+		Rg0 G S 1e8
+		X0 S G D B sky130_fd_pr__nfet_01v8 w=1 l=0.15
+		X1 S G D B sky130_fd_pr__nfet_01v8 w=1 l=0.15
+		X2 S G D B sky130_fd_pr__nfet_01v8 w=1 l=0.15
+		X3 S G D B sky130_fd_pr__nfet_01v8 w=1 l=0.15
+		X4 S G D B sky130_fd_pr__nfet_01v8 w=1 l=0.15
+		X5 S G D B sky130_fd_pr__nfet_01v8 w=1 l=0.15
+		X6 S G D B sky130_fd_pr__nfet_01v8 w=1 l=0.15
+		X7 S G D B sky130_fd_pr__nfet_01v8 w=1 l=0.15
+		*Mn D G S B nm W=1u L=0.18u
+	.ends
+	.subckt nfet_01v8_mir B D S G
+		X0 S G D B sky130_fd_pr__nfet_01v8 w=1 l=0.15
+		*Mn D G S B nm W=1u L=0.18u
+	.ends
+	.subckt nfet_01v8_refc B D S G
+		Rg0 G S 1e8
+		Xs S G D B sky130_fd_pr__nfet_01v8 w=7 l=0.15
+		*Mn D G S B nm W=2u L=0.36u
+	.ends
+	.subckt nfet_01v8_mirc B D S G
+		X0 S G D B sky130_fd_pr__nfet_01v8 w=1 l=0.15
+		*Mn D G S B nm W=2u L=0.36u
+	.ends
+	.subckt nfet_01v8_sw B D S G
+		X0 S G D B sky130_fd_pr__nfet_01v8 w=.42 l=0.15
+		*Mn D G S B nm W=1u L=0.18u
+	.ends
+	.subckt nfet_01v8_sw_drv B D S G
+		X0 S G D B sky130_fd_pr__nfet_01v8 w=.42 l=0.6
+		*Mn D G S B nm W=1u L=0.18u
+	.ends
+	.subckt pfet_01v8_sw_drv B D S G
+		X0 S G D B sky130_fd_pr__pfet_01v8 w=1.5 l=0.15
+		*Mn D G S B nm W=1u L=0.18u
+	.ends
+
+	* Cascaded current mirror
+
+	Xrefcasc gnd iref refd   cbias nfet_01v8_refc
+	Vmeasr   refd refdm 0
+	Xref     gnd  refdm vss  iref nfet_01v8_ref
+	Xmircasc gnd  iout  mird cbias nfet_01v8_mirc
+	Vmeasm   mird mirdm 0
+	Xmir     gnd  mirdm vss  iref nfet_01v8_mir
+
+	* Current-steering switching nfets, sources biased to about 0.8V
+
+	Xswp     gnd  ioutp  iout  swp_d nfet_01v8_sw
+	Xswn     gnd  ioutn  iout  swn_d nfet_01v8_sw
+
+	*Inverter drivers tuned to make-before-break to keep current always running
+
+	Xswp_drvp     swvdd swp_d  swvdd  swp  pfet_01v8_sw_drv
+	Xswp_drvn     gnd   swp_d  swgnd  swp  nfet_01v8_sw_drv
+	Xswn_drvp     swvdd swn_d  swvdd  swn  pfet_01v8_sw_drv
+	Xswn_drvn     gnd   swn_d  swgnd  swn  nfet_01v8_sw_drv
+
+.ends
