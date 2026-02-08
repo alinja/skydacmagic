@@ -3,24 +3,26 @@
 .subckt unit_current_source gnd vss vdd swgnd swvdd iref cbias swp swn ioutp ioutn 
 
 	.subckt nfet_01v8_ref B D S G
-		X0 S G D B sky130_fd_pr__nfet_01v8 w=8 l=0.15
+		X0 S G D B sky130_fd_pr__nfet_01v8 w=64 l=4.2 nf=16
 		*Mn D G S B nm W=1u L=0.18u
 	.ends
 	.subckt nfet_01v8_mir B D S G
-		X0 S G D B sky130_fd_pr__nfet_01v8 w=8 l=0.15
-		X1 S G D B sky130_fd_pr__nfet_01v8 w=8 l=0.15
+		*Rg0 G S 1e7
+		X0 S G D B sky130_fd_pr__nfet_01v8 w=64 l=4.2 nf=16
+		X1 S G D B sky130_fd_pr__nfet_01v8 w=64 l=4.2 nf=16
 		*Mn D G S B nm W=1u L=0.18u
 	.ends
 	.subckt nfet_01v8_refc B D S G
-		X0 S G D B sky130_fd_pr__nfet_01v8 w=4 l=0.15
+		X0 S G D B sky130_fd_pr__nfet_01v8_lvt w=4 l=0.15
 		*Mn D G S B nm W=2u L=0.36u
 	.ends
 	.subckt nfet_01v8_mirc B D S G
-		Xs S G D B sky130_fd_pr__nfet_01v8 w=8 l=0.15
+		Xs0 S G D B sky130_fd_pr__nfet_01v8_lvt w=4 l=0.15
+		Xs1 S G D B sky130_fd_pr__nfet_01v8_lvt w=4 l=0.15
 		*Mn D G S B nm W=2u L=0.36u
 	.ends
 	.subckt nfet_01v8_sw B D S G
-		X0 S G D B sky130_fd_pr__nfet_01v8 w=1 l=0.15
+		X0 S G D B sky130_fd_pr__nfet_01v8_lvt w=3 l=0.15
 		*Mn D G S B nm W=1u L=0.18u
 	.ends
 	.subckt nfet_01v8_sw_drv B D S G
@@ -34,12 +36,12 @@
 
 	* Cascaded current mirror
 
-	Xrefcasc gnd iref refd  cbias nfet_01v8_refc
+	Xrefcasc gnd iref  refd  cbias nfet_01v8_refc
 	Vmeasr   refd refdm 0
-	Xref     gnd vss  refdm  iref nfet_01v8_ref
-	Xmircasc gnd iout mird  cbias nfet_01v8_mirc
+	Xref     gnd refdm vss    iref nfet_01v8_ref
+	Xmircasc gnd iout  mird  cbias nfet_01v8_mirc
 	Vmeasm   mird mirdm 0
-	Xmir     gnd vss  mirdm  iref nfet_01v8_mir
+	Xmir     gnd mirdm vss    iref nfet_01v8_mir
 
 	* Current-steering switching nfets, sources biased to about 0.8V
 

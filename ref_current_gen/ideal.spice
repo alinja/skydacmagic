@@ -1,0 +1,112 @@
+* Ideal model for reference current generator
+
+.subckt ref_current_gen gnd vss vdd swgnd swvdd iref 
+	+ oref0 oref1 oref2 oref3 oref4 oref5 oref6 oref7 oref8 oref9 oref10 oref11 oref12 oref13 oref14 oref15 
+	+ oref16 oref17 oref18 oref19 oref20 oref21 oref22 oref23 oref24 oref25 oref26 oref27 oref28 oref29 oref30 
+	+ oreflo0 oreflo1 oreflo2 oreflo3 oreflo4 oreflo5 oreflo6 oreflo7 oreflo8
+	+ oreflo9 oreflo10 oreflo11 oreflo12 oreflo13 oreflo14 oreflo15 
+	+ oreflo16 oreflo17 oreflo18 oreflo19 oreflo20 oreflo21 oreflo22 oreflo23 oreflo24 
+	+ oreflo25 oreflo26 oreflo27 oreflo28 oreflo29 oreflo30 
+	+ orefdiv2 orefdiv4 orefdiv8 orefdiv16
+	+ orefbias orefbiaslo
+
+	.param ref_current_gen_lo_ratio = 8
+	.param ref_current_gen_unitcurr_hi_multiplier = 2.00
+	.param ref_current_gen_unitcurr_lo_multiplier = 1.00
+
+	* Ref current mirror to create accurate ratio for hi/lo segments
+
+	Vrefmeas iref vss 0
+
+	Fmirref      irefout      vss Vrefmeas {1/ref_current_gen_unitcurr_hi_multiplier}
+	Fmirreflo    irefoutlo    vss Vrefmeas {1/ref_current_gen_lo_ratio/ref_current_gen_unitcurr_lo_multiplier}
+	Fmirrefdiv2  irefoutdiv2  vss Vrefmeas {1/ref_current_gen_lo_ratio/ref_current_gen_unitcurr_lo_multiplier/2}
+	Fmirrefdiv4  irefoutdiv4  vss Vrefmeas {1/ref_current_gen_lo_ratio/ref_current_gen_unitcurr_lo_multiplier/4}
+	Fmirrefdiv8  irefoutdiv8  vss Vrefmeas {1/ref_current_gen_lo_ratio/ref_current_gen_unitcurr_lo_multiplier/8}
+	Fmirrefdiv16 irefoutdiv16 vss Vrefmeas {1/ref_current_gen_lo_ratio/ref_current_gen_unitcurr_lo_multiplier/16}
+
+	* 16x hi segment reference mirroring (pmos side)
+
+	Vrefoutmeas vdd irefout 0
+	Fref0       vdd oref0   Vrefoutmeas 1
+	Fref1       vdd oref1   Vrefoutmeas 1
+	Fref2       vdd oref2   Vrefoutmeas 1
+	Fref3       vdd oref3   Vrefoutmeas 1
+	Fref4       vdd oref4   Vrefoutmeas 1
+	Fref5       vdd oref5   Vrefoutmeas 1
+	Fref6       vdd oref6   Vrefoutmeas 1
+	Fref7       vdd oref7   Vrefoutmeas 1
+	Fref8       vdd oref8   Vrefoutmeas 1
+	Fref9       vdd oref9   Vrefoutmeas 1
+	Fref10      vdd oref10  Vrefoutmeas 1
+	Fref11      vdd oref11  Vrefoutmeas 1
+	Fref12      vdd oref12  Vrefoutmeas 1
+	Fref13      vdd oref13  Vrefoutmeas 1
+	Fref14      vdd oref14  Vrefoutmeas 1
+	Fref15      vdd oref15  Vrefoutmeas 1
+	Fref16      vdd oref16  Vrefoutmeas 1
+	Fref17      vdd oref17  Vrefoutmeas 1
+	Fref18      vdd oref18  Vrefoutmeas 1
+	Fref19      vdd oref19  Vrefoutmeas 1
+	Fref20      vdd oref20  Vrefoutmeas 1
+	Fref21      vdd oref21  Vrefoutmeas 1
+	Fref22      vdd oref22  Vrefoutmeas 1
+	Fref23      vdd oref23  Vrefoutmeas 1
+	Fref24      vdd oref24  Vrefoutmeas 1
+	Fref25      vdd oref25  Vrefoutmeas 1
+	Fref26      vdd oref26  Vrefoutmeas 1
+	Fref27      vdd oref27  Vrefoutmeas 1
+	Fref28      vdd oref28  Vrefoutmeas 1
+	Fref29      vdd oref29  Vrefoutmeas 1
+	Fref30      vdd oref30  Vrefoutmeas 1
+
+	* 1x lo copying
+
+	Vrefoutmeaslo vdd irefoutlo 0
+	Freflo0       vdd oreflo0   Vrefoutmeaslo 1
+	Freflo1       vdd oreflo1   Vrefoutmeaslo 1
+	Freflo2       vdd oreflo2   Vrefoutmeaslo 1
+	Freflo3       vdd oreflo3   Vrefoutmeaslo 1
+	Freflo4       vdd oreflo4   Vrefoutmeaslo 1
+	Freflo5       vdd oreflo5   Vrefoutmeaslo 1
+	Freflo6       vdd oreflo6   Vrefoutmeaslo 1
+	*Freflo7       vdd oreflo7   Vrefoutmeaslo 1
+	*Freflo8       vdd oreflo8   Vrefoutmeaslo 1
+	*Freflo9       vdd oreflo9   Vrefoutmeaslo 1
+	*Freflo10      vdd oreflo10  Vrefoutmeaslo 1
+	*Freflo11      vdd oreflo11  Vrefoutmeaslo 1
+	*Freflo12      vdd oreflo12  Vrefoutmeaslo 1
+	*Freflo13      vdd oreflo13  Vrefoutmeaslo 1
+	*Freflo14      vdd oreflo14  Vrefoutmeaslo 1
+	*Freflo15      vdd oreflo15  Vrefoutmeaslo 1
+	*Freflo16      vdd oreflo16  Vrefoutmeaslo 1
+	*Freflo17      vdd oreflo17  Vrefoutmeaslo 1
+	*Freflo18      vdd oreflo18  Vrefoutmeaslo 1
+	*Freflo19      vdd oreflo19  Vrefoutmeaslo 1
+	*Freflo20      vdd oreflo20  Vrefoutmeaslo 1
+	*Freflo21      vdd oreflo21  Vrefoutmeaslo 1
+	*Freflo22      vdd oreflo22  Vrefoutmeaslo 1
+	*Freflo23      vdd oreflo23  Vrefoutmeaslo 1
+	*Freflo24      vdd oreflo24  Vrefoutmeaslo 1
+	*Freflo25      vdd oreflo25  Vrefoutmeaslo 1
+	*Freflo26      vdd oreflo26  Vrefoutmeaslo 1
+	*Freflo27      vdd oreflo27  Vrefoutmeaslo 1
+	*Freflo28      vdd oreflo28  Vrefoutmeaslo 1
+	*Freflo29      vdd oreflo29  Vrefoutmeaslo 1
+	*Freflo30      vdd oreflo30  Vrefoutmeaslo 1
+
+	* binary div copying
+
+	Vrefoutmeasdiv2  vdd irefoutdiv2  0
+	Vrefoutmeasdiv4  vdd irefoutdiv4  0
+	Vrefoutmeasdiv8  vdd irefoutdiv8  0
+	Vrefoutmeasdiv16 vdd irefoutdiv16 0
+	Frefdiv2         vdd orefdiv2  Vrefoutmeasdiv2 1
+	Frefdiv4         vdd orefdiv4  Vrefoutmeasdiv4 1
+	*Frefdiv8         vdd orefdiv8  Vrefoutmeasdiv8 1
+	*Frefdiv16        vdd orefdiv16 Vrefoutmeasdiv16 1
+
+	Frefbias       vdd orefbias   Vrefoutmeas 1
+	Frefbiaslo     vdd orefbiaslo Vrefoutmeas 1
+
+.ends

@@ -1,0 +1,27 @@
+* Transistor level model for bias generator
+
+.subckt bias_gen gnd vss vdd swgnd swvdd iref ireflo cbias cbiaslo 
+
+	.subckt nfet_01v8_ref B D S G
+		X0 S G D B sky130_fd_pr__nfet_01v8_lvt w=.7 l=.3
+	.ends
+	.subckt nfet_01v8_reflo B D S G
+		X0 S G D B sky130_fd_pr__nfet_01v8_lvt w=.7 l=.3
+	.ends
+	.subckt nfet_01v8_cap B D S G
+		X0 S G D B sky130_fd_pr__nfet_01v8 w=16 l=16
+	.ends
+
+	* Cascade bias gen
+	Xref     gnd iref   vss    iref  nfet_01v8_ref
+	Xreflo   gnd ireflo vss  ireflo  nfet_01v8_reflo
+	Vtest    iref   cbias 0.0
+	Vtestlo  ireflo cbiaslo 0.0
+
+	Xrefcap    gnd vss   vss    cbias    nfet_01v8_cap
+*	Xrefcaplo  gnd vss   vss    cbiaslo  nfet_01v8_cap
+
+*	Vcbias    cbias vss 1.2
+*	Vcbiaslo cbiaslo vss 1.2
+
+.ends
