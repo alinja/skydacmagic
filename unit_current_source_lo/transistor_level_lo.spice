@@ -4,11 +4,11 @@
 
 	.subckt nfet_01v8_ref B D S G
 		*Rg0 G S 1e7
-		X0 S G D B sky130_fd_pr__nfet_01v8 w=16 l=4.2 nf=2
+		X0 S G D B sky130_fd_pr__nfet_01v8 w=16 l=8 nf=1
 		*Mn D G S B nm W=1u L=0.18u
 	.ends
 	.subckt nfet_01v8_mir B D S G
-		X0 S G D B sky130_fd_pr__nfet_01v8 w=16 l=4.2 nf=2
+		X0 S G D B sky130_fd_pr__nfet_01v8 w=16 l=8 nf=1
 		*Mn D G S B nm W=1u L=0.18u
 	.ends
 	.subckt nfet_01v8_refc B D S G

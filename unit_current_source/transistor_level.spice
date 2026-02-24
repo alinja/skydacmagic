@@ -3,13 +3,13 @@
 .subckt unit_current_source gnd vss vdd swgnd swvdd iref cbias swp swn ioutp ioutn 
 
 	.subckt nfet_01v8_ref B D S G
-		X0 S G D B sky130_fd_pr__nfet_01v8 w=64 l=4.2 nf=16
+		X0 S G D B sky130_fd_pr__nfet_01v8 w=64 l=8 nf=1
 		*Mn D G S B nm W=1u L=0.18u
 	.ends
 	.subckt nfet_01v8_mir B D S G
 		*Rg0 G S 1e7
-		X0 S G D B sky130_fd_pr__nfet_01v8 w=64 l=4.2 nf=16
-		X1 S G D B sky130_fd_pr__nfet_01v8 w=64 l=4.2 nf=16
+		X0 S G D B sky130_fd_pr__nfet_01v8 w=64 l=8 nf=1
+		X1 S G D B sky130_fd_pr__nfet_01v8 w=64 l=8 nf=1
 		*Mn D G S B nm W=1u L=0.18u
 	.ends
 	.subckt nfet_01v8_refc B D S G
@@ -17,8 +17,8 @@
 		*Mn D G S B nm W=2u L=0.36u
 	.ends
 	.subckt nfet_01v8_mirc B D S G
-		Xs0 S G D B sky130_fd_pr__nfet_01v8_lvt w=4 l=0.15
-		Xs1 S G D B sky130_fd_pr__nfet_01v8_lvt w=4 l=0.15
+		Xs0 S G D B sky130_fd_pr__nfet_01v8_lvt w=8 l=0.15
+		*Xs1 S G D B sky130_fd_pr__nfet_01v8_lvt w=4 l=0.15
 		*Mn D G S B nm W=2u L=0.36u
 	.ends
 	.subckt nfet_01v8_sw B D S G

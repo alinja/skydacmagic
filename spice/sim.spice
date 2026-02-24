@@ -15,9 +15,8 @@
 *.lib ~/proj/openpdks/open_pdks/sky130/sky130A/libs.tech/ngspice/sky130.lib.spice.tt_mm.red tt_mm
 *.lib ~/proj/openpdks/open_pdks/sky130/sky130A/libs.tech/ngspice/sky130.lib.spice.ss_mm.red ss_mm
 .lib ~/proj/openpdks/open_pdks/sky130/sky130A/libs.tech/ngspice/sky130.lib.spice.ff_mm.red ff_mm
-*.model nm nmos level=14 version=4.8.1
 
-.temp -40
+.temp 125
 
 
 * MSB bits segment: 5 bits thermometer coded unit sources
@@ -118,12 +117,12 @@ rloadn vdd ioutn 50
 *lbiasp vdd ioutp 10u
 *lbiasn vdd ioutn 10u
 
-* Anti-aliasing filter 2.0 GHz 3rd order butterworth 
-cfilt0 ioutp ioutn  .8p
-lfiltp0 ioutp foutp 8n
-lfiltn0 ioutn foutn 8n
-cfilt1 foutp foutn  .8p
-rfilt1 foutp foutn 100
+* Anti-aliasing filter  
+*cfilt0 ioutp ioutn  .8p
+lfiltp0 ioutp foutp .008n
+lfiltn0 ioutn foutn .008n
+*cfilt1 foutp foutn  .8p
+rfilt1 foutp foutn 1000
 
 * Stimulus from octave generated files
 *.include ../octave/v_source_saw.spice
@@ -176,9 +175,14 @@ print mean(i(v.Xdut0.Vmeasm)/i(v.Xdut5.Vmeasm))
 print mean(i(v.Xdut0.Vmeasm)/i(v.Xdut6.Vmeasm))
 print mean(i(v.Xdutlo0.Vmeasm)/i(v.Xdutlo1.Vmeasm))
 print mean(i(v.Xdutlo0.Vmeasm)/i(v.Xdutlo2.Vmeasm))
+print mean(i(v.Xdutlo0.Vmeasm)/i(v.Xdutlo3.Vmeasm))
+print mean(i(v.Xdutlo0.Vmeasm)/i(v.Xdutlo4.Vmeasm))
+print mean(i(v.Xdutlo0.Vmeasm)/i(v.Xdutlo5.Vmeasm))
+print mean(i(v.Xdutlo0.Vmeasm)/i(v.Xdutlo6.Vmeasm))
 
 echo Current ratios:
 print mean(i(v.Xdut0.Vmeasm)/i(v.Xdutlo0.Vmeasm))
+print mean((i(v.Xdut0.Vmeasm)+i(v.Xdut1.Vmeasm)+i(v.Xdut2.Vmeasm)+i(v.Xdut3.Vmeasm))/(i(v.Xdutlo0.Vmeasm)+i(v.Xdutlo1.Vmeasm)+i(v.Xdutlo2.Vmeasm)+i(v.Xdutlo3.Vmeasm)))
 print mean(i(v.Xdut0.Vmeasm)/i(v.Xdut0.Vmeasr))
 print mean(i(v.Xdutlo0.Vmeasm)/i(v.Xdutlo0.Vmeasr))
 echo Currents:
